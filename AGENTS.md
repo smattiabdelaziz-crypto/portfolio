@@ -1,6 +1,7 @@
 # Portfolio Abdelaziz Smatti
 
 Portfolio pédagogique B1 G4 : HTML/CSS/PHP pour l'affichage, Python pour les données.
+Code versionné sur `https://github.com/smattiabdelaziz-crypto/portfolio`, branche `main` ; site hébergé séparément chez alwaysdata. Un push GitHub ne déploie pas le site PHP.
 Environnement constaté : PHP 8.6.0, Python 3.13.17. Compatibilité visée : PHP >= 8.2, Python >= 3.12.
 
 - `public/` : seule racine HTTP. Quatre pages, CSS, JS, images et sitemap.

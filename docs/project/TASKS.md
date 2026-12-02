@@ -56,8 +56,10 @@ Livrable : `/home/abdelaziz-smatti/portfolio/`, racine `portfolio/public/`, PHP 
 T11 — Automatisation distante et vérification — À vérifier — Dépendances : T10
 Livrable : tâche horaire alwaysdata. Validation : exécution des cinq étapes, journal et contrôles publics ; premier déclenchement automatique à observer.
 
-T12 — Publier le code sur GitHub — En cours — Dépendances : T07, dépôt fourni par l'utilisateur
+T12 — Publier le code sur GitHub — Terminée — Dépendances : T07, dépôt fourni par l'utilisateur
 Livrable : dépôt public `https://github.com/smattiabdelaziz-crypto/portfolio`, branche principale et code source versionné. Validation : dépôt distant initialement vide, fichiers privés/générés exclus, contenu du commit relu, push accepté et SHA distante identique au commit local. Publication explicitement demandée via le lien du dépôt, après l'échange sur le push.
+
+Premier commit source : `3a35588`, 36 fichiers. Push de `main` accepté par GitHub avec suivi `origin/main`. Relecture de l'index : aucune donnée de contact, cache, journal, environnement virtuel ou livraison ; recherche ciblée de clés privées et jetons sans détection. Aucun hook actif. README lié au site public. Les vérifications fonctionnelles précédentes restent applicables : pas de modification du code d'application lors de cette publication.
 
 ### Vérifications de la préparation
 

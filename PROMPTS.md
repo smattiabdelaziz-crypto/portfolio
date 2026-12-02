@@ -23,3 +23,11 @@
 **Retenu :** copie de livraison distincte avec URL et sitemap HTTPS, exclusion des données privées et du `.venv` local, guide des actions utilisateur, notice du formulaire adaptée au stockage hébergé et limites globales de débit/volume, tests supplémentaires.
 
 **Écarté :** partage de mots de passe dans la conversation, suppression de l'ancien `www/`, modification de l'heure du Mac et affirmation d'une publication avant vérification distante.
+
+## 2 décembre 2026 — Publication du code GitHub
+
+**Demande utile :** « et j'ai vu qu'il ny avait rien sur mon git hub, tu na pas fait de push? », puis fourniture du dépôt `https://github.com/smattiabdelaziz-crypto/portfolio.git` créé pour publier le code.
+
+**Retenu :** initialisation Git, commit des sources, ajout du lien du site dans le README et push sur `main`. Contrôle de l'index avant publication.
+
+**Exclu :** messages, rapports de contact, journaux, caches, environnement virtuel, livraisons générées et secrets. Le push n'active pas GitHub Pages et ne remplace pas l'hébergement PHP alwaysdata.
