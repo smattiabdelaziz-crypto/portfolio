@@ -1,0 +1,30 @@
+# Portfolio Abdelaziz Smatti
+
+Portfolio pédagogique B1 G4 : HTML/CSS/PHP pour l'affichage, Python pour les données.
+Environnement constaté : PHP 8.6.0, Python 3.13.17. Compatibilité visée : PHP >= 8.2, Python >= 3.12.
+
+- `public/` : seule racine HTTP. Quatre pages, CSS, JS, images et sitemap.
+- `src/` : fonctions PHP, en-tête et pied de page partagés.
+- `data/config.json` : identité, sources RSS et URL locale ; aucun secret.
+- `data/` : sorties Python et messages privés, jamais exposés par le serveur.
+- `python/` : scripts autonomes et tests `unittest`. Pillow, isolé dans `.venv`, sert uniquement aux vignettes.
+- `scripts/preparer_livraison.py` : dossier et ZIP alwaysdata dans `livraison/`, sans changer l'URL locale. Transfert et réglages distants : `docs/DEPLOIEMENT.md`.
+
+Commandes depuis la racine :
+
+```sh
+php -S localhost:8000 -t public
+python3 -m unittest discover -s python -p 'test_*.py' -v
+python3 python/maj.py --help
+python3 python/maj.py
+find public src -name '*.php' -exec php -l {} \;
+```
+
+Pas de build ni de lint configuré. Ne jamais servir la racine du projet.
+Échapper les données avec `e()`, valider les URL avant de créer des liens.
+Le contact conserve les messages localement, sans envoi d'e-mail.
+Respecter le cache réseau d'une heure ; ne jamais versionner messages, rapports ou journaux.
+Sur macOS sans certificats Python, `outils.py` utilise le magasin système `/etc/ssl/cert.pem`, sans désactiver TLS.
+Le compte confirmé n'avait aucun dépôt public lors de la première collecte ; ne pas le remplacer par un compte de démonstration.
+Le contact est borné globalement à dix messages par minute et 1 Mio de CSV, avec verrouillage et refus avant dépassement ; ne pas contourner ces bornes ou publier les données pour diagnostiquer une erreur.
+Suivi : [plan](docs/project/PLAN.md), [tâches](docs/project/TASKS.md), [index](docs/project/FILE_INDEX.md).

@@ -1,0 +1,8 @@
+# La racine HTTP doit rester le dossier public/.
+Options -Indexes
+DirectoryIndex index.php
+
+# Ne pas servir de copies de données, scripts ou fichiers de travail.
+<FilesMatch "\.(?:csv|json|log|md|py|sh|zip|bak)$">
+    Require all denied
+</FilesMatch>

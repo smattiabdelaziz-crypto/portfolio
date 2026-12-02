@@ -1,0 +1,25 @@
+# Utilisation de l'IA
+
+## 2 décembre 2026 — Première version
+
+**Prompt utilisateur utile :** créer une V1 de portfolio à partir du CV d'Abdelaziz Smatti et des consignes du projet B1 « mon portfolio et Le Fil », puis améliorer ensemble. Demander les informations manquantes si nécessaire.
+
+**Précisions utiles :** consignes complètes transmises en conversation (HTML/CSS/PHP, scripts Python, neuf usages, quatre pages, tests, sécurité, journal des prompts), cadrage explicitement validé, identifiant GitHub confirmé `smattiabdelaziz-crypto`.
+
+**Retenu dans cette V1 :** structure des quatre pages, design bleu nuit/turquoise, présentation issue du CV, import RSS/GitHub, contact local, scripts d'automatisation et tests proposés par l'assistant.
+
+**Choix corrigés pendant le cadrage :** remplacer le compte de démonstration octocat par le compte confirmé ; respecter PHP/Python plutôt qu'un framework JavaScript ; garder le projet local.
+
+**Écarté :** projets ou compétences inventés, publication automatique, coordonnées détaillées du CV, envoi d'e-mail, planification système automatique et bonus hors périmètre.
+
+**Corrections retenues après vérification :** réponse 404 pour les chemins inexistants du serveur PHP intégré ; magasin de certificats système sur macOS avec vérification HTTPS active ; contrôle de quatre largeurs de navigateur et du menu mobile. La capture de la V1 sert de véritable entrée au script de vignettes.
+
+**À faire par l'étudiant avant le rendu :** relire et expliquer les fonctions, exécuter les scripts et tests, personnaliser si nécessaire les textes, et consigner ici les futurs prompts utiles avec les éléments gardés, corrigés ou rejetés.
+
+## 2 décembre 2026 — Préparation de la mise en ligne
+
+**Prompt utile :** « je valide, dit moi juste ce que je doit fair moi », en réponse au cadrage de déploiement alwaysdata : préparer les fichiers, transférer, activer HTTPS et planifier les mises à jour côté hébergeur.
+
+**Retenu :** copie de livraison distincte avec URL et sitemap HTTPS, exclusion des données privées et du `.venv` local, guide des actions utilisateur, notice du formulaire adaptée au stockage hébergé et limites globales de débit/volume, tests supplémentaires.
+
+**Écarté :** partage de mots de passe dans la conversation, suppression de l'ancien `www/`, modification de l'heure du Mac et affirmation d'une publication avant vérification distante.

@@ -1,0 +1,17 @@
+.DS_Store
+.venv/
+__pycache__/
+*.pyc
+data/cache/
+data/articles.json
+data/projets.json
+data/messages.csv
+data/rapport.md
+data/maj.log
+public/sitemap.xml
+public/img/mini/
+*.log
+livraison/
+.env
+.env.*
+!.env.example

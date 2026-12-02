@@ -1,0 +1,33 @@
+"""Contrôle déterministe de l'archive, sans connexion à l'hébergeur."""
+
+import json
+import subprocess
+import sys
+from pathlib import Path
+from xml.etree import ElementTree as ET
+from zipfile import ZipFile
+
+racine = Path(__file__).resolve().parent.parent
+avant = (racine / 'data/config.json').read_bytes()
+subprocess.run([sys.executable, str(racine / 'scripts/preparer_livraison.py')], check=True)
+assert (racine / 'data/config.json').read_bytes() == avant
+with ZipFile(racine / 'livraison/portfolio-alwaysdata.zip') as archive:
+    noms = archive.namelist()
+    assert len(noms) == len(set(noms))
+    for nom in noms:
+        chemin = Path(nom)
+        assert not chemin.is_absolute() and '..' not in chemin.parts
+        assert nom.startswith('portfolio/')
+        assert not any(part in chemin.parts for part in ('.venv', '__pycache__', '.git', 'cache'))
+        assert chemin.name not in ('messages.csv', 'rapport.md', 'maj.log', 'cron.log')
+    donnees = [nom for nom in noms if nom.startswith('portfolio/data/')]
+    assert all(Path(nom).name in ('config.json', 'articles.json', 'projets.json') for nom in donnees)
+    config = json.loads(archive.read('portfolio/data/config.json'))
+    assert config['site_url'] == 'https://abdelaziz-smatti.alwaysdata.net'
+    sitemap = ET.fromstring(archive.read('portfolio/public/sitemap.xml'))
+    urls = [e.text for e in sitemap.findall('.//{*}loc')]
+    assert len(urls) == 4 and all(url.startswith(config['site_url'] + '/') for url in urls)
+    assert 'portfolio/public/.htaccess' in noms
+    assert 'portfolio/public/contact.php' in noms
+    assert 'portfolio/docs/DEPLOIEMENT.md' in noms
+print('OK : livraison bornée, sans données privées, URL et quatre pages HTTPS, configuration locale préservée.')
