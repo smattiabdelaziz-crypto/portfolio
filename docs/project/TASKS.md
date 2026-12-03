@@ -61,6 +61,18 @@ Livrable : dépôt public `https://github.com/smattiabdelaziz-crypto/portfolio`,
 
 Premier commit source : `3a35588`, 36 fichiers. Push de `main` accepté par GitHub avec suivi `origin/main`. Relecture de l'index : aucune donnée de contact, cache, journal, environnement virtuel ou livraison ; recherche ciblée de clés privées et jetons sans détection. Aucun hook actif. README lié au site public. Les vérifications fonctionnelles précédentes restent applicables : pas de modification du code d'application lors de cette publication.
 
+## Évolution du 3 décembre 2026 — cadrage validé
+
+T13 — Contact par e-mail — Terminée — Dépendances : T07
+Livrable : mailto vers l'adresse fournie sur le bouton du menu et les deux liens de l'accueil ; formulaire accessible en pied de page. Validation : HTTP, liens exacts et formulaire toujours fonctionnel.
+
+T14 — Sélection des trois projets — Terminée — Dépendances : T13
+Livrable : tPlan, Outil de sourcing, Portfolio dans cet ordre ; dépôts GitHub conservés séparément ; aucune capture ou URL inventée. Validation : trois fiches présentes même sans import GitHub, échappement des dépôts, collecte inchangée et livraison contrôlée. Captures utilisateur encore attendues pour l'étape visuelle suivante.
+
+Vérifications T13/T14 : syntaxe des sept fichiers PHP d'application, `git diff --check`, 37 contrôles HTTP isolés et contrôle de livraison réussis. Chrome : quatre pages aux largeurs 1 440, 768, 390 et 320 px, aucun débordement ; menu mobile et filtre RSS vérifiés. Captures de la page Projets ordinateur/mobile inspectées. Aucun message réel touché et aucun script de collecte modifié. Pied de page autorisé à revenir à la ligne pour le lien supplémentaire.
+
+Mise à jour alwaysdata : authentification SSH non interactive indisponible (clé non configurée, mot de passe utilisateur nécessaire). Un paquet limité à six fichiers est préparé dans `livraison/mise-a-jour-contact-projets/` : trois fichiers publics, en-tête/pied de page et configuration HTTPS. Aucun CSV, rapport, cache ou journal à transférer. Transfert par l'utilisateur encore nécessaire ; le rendu distant n'est pas annoncé à jour. Les captures des applications sont attendues avant l'étape visuelle suivante.
+
 ### Vérifications de la préparation
 
 - 16 tests Python et syntaxe des huit fichiers PHP : réussis.

@@ -1,5 +1,6 @@
 {
   "nom": "Abdelaziz Smatti",
+  "email": "smattiabdelaziz@gmail.com",
   "github": "smattiabdelaziz-crypto",
   "linkedin": "https://www.linkedin.com/in/abdelaziz-smatti/",
   "site_url": "http://localhost:8000",
@@ -8,5 +9,28 @@
     {"nom": "Frandroid", "url": "https://www.frandroid.com/feed"},
     {"nom": "Developpez.com", "url": "https://www.developpez.com/index/rss"}
   ],
-  "mots_cles": ["python", "php", "dévelop", "develop", "intelligence artificielle", "cyber", "logiciel", "programmation", "open source", "github", "données", "informatique"]
+  "mots_cles": ["python", "php", "dévelop", "develop", "intelligence artificielle", "cyber", "logiciel", "programmation", "open source", "github", "données", "informatique"],
+  "projets_selection": [
+    {
+      "nom": "tPlan",
+      "categorie": "PROJET DE COURS",
+      "description": "Une application de gestion de tâches réalisée en cours.",
+      "domaine": "Gestion de tâches",
+      "url": ""
+    },
+    {
+      "nom": "Outil de sourcing",
+      "categorie": "OUTIL",
+      "description": "Un outil de sourcing que j’ai développé.",
+      "domaine": "Sourcing",
+      "url": ""
+    },
+    {
+      "nom": "Portfolio",
+      "categorie": "SITE WEB",
+      "description": "Le site qui présente mon parcours, mes projets et ma veille technologique.",
+      "domaine": "HTML · CSS · PHP · Python",
+      "url": "https://github.com/smattiabdelaziz-crypto/portfolio"
+    }
+  ]
 }

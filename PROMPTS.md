@@ -31,3 +31,11 @@
 **Retenu :** initialisation Git, commit des sources, ajout du lien du site dans le README et push sur `main`. Contrôle de l'index avant publication.
 
 **Exclu :** messages, rapports de contact, journaux, caches, environnement virtuel, livraisons générées et secrets. Le push n'active pas GitHub Pages et ne remplace pas l'hébergement PHP alwaysdata.
+
+## 3 décembre 2026 — Contact e-mail et projets
+
+**Demande utile :** remplacer le bouton Contact par un mailto vers l'adresse fournie et présenter tPlan (gestion de tâches réalisée en cours), l'outil de sourcing puis le portfolio ; captures à fournir ensuite. Cadrage explicitement validé par « je valide ».
+
+**Retenu :** liens mailto dans le menu et l'accueil ; formulaire conservé en pied de page ; trois fiches ordonnées dans config.json et dépôts collectés dans une section GitHub distincte. Sélection préservée par les mises à jour Python.
+
+**Écarté :** liens, captures, fonctionnalités ou technologies inventés pour tPlan et le sourcing ; suppression du formulaire demandé par le professeur.

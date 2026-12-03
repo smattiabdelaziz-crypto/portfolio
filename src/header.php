@@ -11,6 +11,8 @@ if (!in_array($chemin, ['/', '/index.php', '/projets.php', '/blog.php', '/contac
     exit;
 }
 $config = lire_json('config.json');
+$emailContact = filter_var($config['email'] ?? '', FILTER_VALIDATE_EMAIL);
+$lienContact = $emailContact ? 'mailto:' . $emailContact : '/contact.php';
 $nom = is_string($config['nom'] ?? null) ? $config['nom'] : 'Abdelaziz Smatti';
 $page = $page ?? 'accueil';
 $titre = $titre ?? 'Portfolio';
@@ -38,8 +40,8 @@ header("Content-Security-Policy: default-src 'self'; style-src 'self'; script-sr
         <a class="brand" href="/index.php" aria-label="Abdelaziz Smatti, accueil"><span class="brand-mark">as<span>.</span></span><span class="brand-name">Abdelaziz Smatti<span>PORTFOLIO / G4 LYON</span></span></a>
         <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="navigation" hidden>Menu</button>
         <nav id="navigation" aria-label="Navigation principale">
-            <?php foreach (['accueil' => ['index.php', 'À propos'], 'projets' => ['projets.php', 'Projets'], 'blog' => ['blog.php', 'Le Fil'], 'contact' => ['contact.php', 'Contact']] as $cle => [$url, $label]): ?>
-                <a class="<?= $cle === 'contact' ? 'nav-contact' : '' ?>" href="/<?= e($url) ?>"<?= $page === $cle ? ' aria-current="page"' : '' ?>><?= e($label) ?></a>
+            <?php foreach (['accueil' => ['/index.php', 'À propos'], 'projets' => ['/projets.php', 'Projets'], 'blog' => ['/blog.php', 'Le Fil'], 'contact' => [$lienContact, 'Contact']] as $cle => [$url, $label]): ?>
+                <a class="<?= $cle === 'contact' ? 'nav-contact' : '' ?>" href="<?= e($url) ?>"<?= $page === $cle && $cle !== 'contact' ? ' aria-current="page"' : '' ?>><?= e($label) ?></a>
             <?php endforeach; ?>
         </nav>
     </div>

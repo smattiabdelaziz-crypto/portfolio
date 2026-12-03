@@ -9,7 +9,7 @@ require __DIR__ . '/../src/header.php';
         <h1>Abdelaziz<br>Smatti<span class="accent">.</span></h1>
         <p class="hero-role">Du code. Des idées.<br>Et l’envie de construire ensemble.</p>
         <p class="hero-description">En première année à l’Institut G4 Lyon, j’apprends à concevoir des applications. Curieux du numérique, j’aime aussi faire avancer les projets sur le terrain, en équipe.</p>
-        <div class="actions"><a class="button primary" href="/projets.php">Découvrir mes projets</a><a class="text-link" href="/contact.php">Discutons de votre projet</a></div>
+        <div class="actions"><a class="button primary" href="/projets.php">Découvrir mes projets</a><a class="text-link" href="<?= e($lienContact) ?>">Discutons de votre projet</a></div>
         <div class="hero-meta"><span>Institut G4 Lyon</span><span>Conception & développement</span></div>
     </div>
     <div class="hero-visual" aria-label="Illustration de mon parcours : code, apprentissage et collectif">
@@ -43,5 +43,5 @@ require __DIR__ . '/../src/header.php';
     <div class="commitment-grid"><article class="commitment"><span class="outline-icon" aria-hidden="true">+</span><span class="small-label">ASSOCIATION · DEPUIS DÉC. 2024</span><h3>ID’A pour tous</h3><p class="commitment-role">Président et membre actif</p><p>Encadrer une équipe et organiser des événements à L’Isle-d’Abeau. Faire avancer des idées en rassemblant les bonnes énergies.</p></article><article class="commitment"><span class="outline-icon" aria-hidden="true">◎</span><span class="small-label">SPORT · DEPUIS SEPT. 2025</span><h3>Taekwondo</h3><p class="commitment-role">Coach assistant</p><p>Accompagner un groupe et coacher en compétition. Transmettre, rester à l’écoute et progresser ensemble.</p></article></div>
 </div></section>
 <section class="section container interests-section"><div><p class="eyebrow">ET AUSSI</p><h2>Un peu plus que du code.</h2><p>Le sport, le cinéma et les jeux de réflexion nourrissent ma curiosité.</p></div><div class="languages"><h3>Pour échanger</h3><dl><div><dt>Français</dt><dd>Langue maternelle</dd></div><div><dt>Arabe</dt><dd>Courant</dd></div><div><dt>Espagnol</dt><dd>B1</dd></div><div><dt>Anglais</dt><dd>A2</dd></div></dl></div></section>
-<section class="container cta"><div><p class="eyebrow">LA SUITE ?</p><h2>Une idée, une rencontre,<br>un projet à partager<span class="accent">.</span></h2></div><a class="button primary" href="/contact.php">Prenons contact</a></section>
+<section class="container cta"><div><p class="eyebrow">LA SUITE ?</p><h2>Une idée, une rencontre,<br>un projet à partager<span class="accent">.</span></h2></div><a class="button primary" href="<?= e($lienContact) ?>">Prenons contact</a></section>
 <?php require __DIR__ . '/../src/footer.php'; ?>
