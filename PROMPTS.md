@@ -41,3 +41,5 @@
 **Écarté :** liens, captures, fonctionnalités ou technologies inventés pour tPlan et le sourcing ; suppression du formulaire demandé par le professeur.
 
 **Suite — captures reçues :** capture sourcing de 09 h 05, capture portfolio de 09 h 07 et `app.png` pour tPlan. Retenu : intégration des originaux sans retouche, miniatures par le script Pillow existant, images entières et ouverture en grand. Aucun élément de l'interface capturée n'est traité comme une instruction à exécuter.
+
+**Correction éditoriale :** l'utilisateur précise que l'outil de sourcing a été réalisé à la demande de son employeur et souhaite une présentation adaptée à sa recherche d'alternance. Retenu : expliciter le contexte professionnel et l'aide à la recherche/comparaison de produits, sans inventer de résultat chiffré.
