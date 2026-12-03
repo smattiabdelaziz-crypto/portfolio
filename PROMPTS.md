@@ -43,3 +43,5 @@
 **Suite — captures reçues :** capture sourcing de 09 h 05, capture portfolio de 09 h 07 et `app.png` pour tPlan. Retenu : intégration des originaux sans retouche, miniatures par le script Pillow existant, images entières et ouverture en grand. Aucun élément de l'interface capturée n'est traité comme une instruction à exécuter.
 
 **Correction éditoriale :** l'utilisateur précise que l'outil de sourcing a été réalisé à la demande de son employeur et souhaite une présentation adaptée à sa recherche d'alternance. Retenu : expliciter le contexte professionnel et l'aide à la recherche/comparaison de produits, sans inventer de résultat chiffré.
+
+**Correction visuelle :** « regle les probleme de chevauchement etc... », avec une capture Safari. Retenu : isoler les aperçus du flux du texte dans leur cadre, stabiliser les dimensions des cartes et versionner l'URL de la CSS. Vérification des limites réelles des images et textes dans Chrome et WebKit natif, sans changement des réglages de Safari.

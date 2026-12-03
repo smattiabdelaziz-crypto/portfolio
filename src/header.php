@@ -30,7 +30,7 @@ header("Content-Security-Policy: default-src 'self'; style-src 'self'; script-sr
     <meta name="description" content="<?= e($description) ?>">
     <meta name="theme-color" content="#101c2c">
     <title><?= e($titre) ?> · <?= e($nom) ?></title>
-    <link rel="stylesheet" href="/style.css">
+    <link rel="stylesheet" href="/style.css?v=<?= e(filemtime(__DIR__ . '/../public/style.css')) ?>">
     <script src="/app.js" defer></script>
 </head>
 <body>

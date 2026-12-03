@@ -704,6 +704,7 @@ h3 {
     gap:28px
 }
 .project-card {
+    min-width:0;
     border:1px solid var(--line);
     border-radius:6px;
     overflow:hidden;
@@ -712,6 +713,7 @@ h3 {
     flex-direction:column
 }
 .project-art {
+    flex-shrink:0;
     height:170px;
     position:relative;
     background:radial-gradient(at 70% 20%,#2d605c66,transparent 70%),repeating-linear-gradient(45deg,transparent 0,transparent 25px,#69e3cb08 26px,#69e3cb08 27px),#192f3e;
@@ -724,11 +726,16 @@ h3 {
 }
 .project-art.project-preview {
     display:block;
+    flex:none;
+    width:100%;
     height:auto;
     aspect-ratio:16 / 9;
+    overflow:hidden;
     background:var(--deep)
 }
 .project-preview img {
+    position:absolute;
+    inset:0;
     display:block;
     width:100%;
     height:100%;
@@ -746,6 +753,7 @@ h3 {
     color:#b4d7cf
 }
 .project-body {
+    min-width:0;
     padding:26px;
     display:flex;
     flex-direction:column;
