@@ -29,6 +29,7 @@ header("Content-Security-Policy: default-src 'self'; style-src 'self'; script-sr
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="<?= e($description) ?>">
     <meta name="theme-color" content="#101c2c">
+    <link rel="icon" type="image/png" sizes="192x192" href="/favicon.png?v=<?= e(filemtime(__DIR__ . '/../public/favicon.png')) ?>">
     <title><?= e($titre) ?> · <?= e($nom) ?></title>
     <link rel="stylesheet" href="/style.css?v=<?= e(filemtime(__DIR__ . '/../public/style.css')) ?>">
     <script src="/app.js" defer></script>
