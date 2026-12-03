@@ -16,7 +16,7 @@
 }
 html {
     scroll-behavior:smooth;
-    scroll-padding-top:2rem
+    scroll-padding-top:10rem
 }
 body {
     margin:0;
@@ -87,7 +87,9 @@ h3 {
 }
 .site-header {
     border-bottom:1px solid var(--line);
-    position:relative;
+    position:sticky;
+    top:0;
+    background:var(--bg);
     z-index:10
 }
 .header-inner {
