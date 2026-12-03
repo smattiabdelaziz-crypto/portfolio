@@ -26,7 +26,10 @@ require __DIR__ . '/../src/header.php';
 </section>
 <div class="skills-strip"><div class="container"><span class="strip-title">MA BOÎTE À OUTILS</span><span>Python</span><span>SQL</span><span>Canva</span><span>Outils IA</span><span>Pack Office</span></div></div>
 <section class="section container about-section" aria-labelledby="apropos">
-    <div><p class="eyebrow">À PROPOS</p><h2 id="apropos">Curieux de nature.<br>Collectif par conviction<span class="accent">.</span></h2></div>
+    <div class="about-profile">
+        <img class="portrait" src="/img/portrait.png" alt="Portrait d’Abdelaziz Smatti" width="1024" height="1536" loading="lazy" decoding="async">
+        <div><p class="eyebrow">À PROPOS</p><h2 id="apropos">Curieux de nature.<br>Collectif par conviction<span class="accent">.</span></h2></div>
+    </div>
     <div class="about-copy"><p>Le développement m’intéresse pour ce qu’il permet de créer : des outils concrets, utiles et accessibles. Après un bac général avec les spécialités mathématiques et NSI, j’ai rejoint l’Institut G4 pour en faire mon métier.</p><p>En dehors des cours, je m’investis dans la vie associative et le taekwondo. Organiser, écouter, accompagner une équipe : des réflexes que j’emmène aussi dans mes projets numériques.</p><a class="text-link" href="<?= e(url_sure($config['linkedin'] ?? '')) ?>" target="_blank" rel="noopener noreferrer">Retrouvons-nous sur LinkedIn</a></div>
 </section>
 <section class="section container" aria-labelledby="parcours">

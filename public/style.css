@@ -430,6 +430,24 @@ h3 {
 .about-copy {
     padding-top:27px
 }
+.about-profile {
+    display:flex;
+    align-items:center;
+    gap:24px
+}
+.about-profile>div {
+    min-width:0
+}
+.portrait {
+    display:block;
+    flex:none;
+    width:144px;
+    height:192px;
+    object-fit:cover;
+    object-position:center 55%;
+    border:1px solid var(--line);
+    border-radius:8px
+}
 .about-copy p {
     margin-bottom:20px
 }
@@ -1182,6 +1200,11 @@ h3 {
     }
     .about-copy {
         padding-top:0
+    }
+    .about-profile {
+        flex-direction:column;
+        align-items:flex-start;
+        gap:20px
     }
     .section-heading {
         margin-bottom:30px

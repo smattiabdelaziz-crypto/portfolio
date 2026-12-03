@@ -16,6 +16,7 @@
 - `public/style.css`, `public/app.js` : styles responsive et navigation mobile.
 - `public/img/projets/README.md` : emplacement des captures utilisateur.
 - `public/img/projets/tplan.png`, `sourcing.png`, `portfolio.png` : trois captures originales fournies par l'utilisateur, affichées sur les fiches et utilisées par le script Pillow.
+- `public/img/portrait.png` : portrait original fourni par l'utilisateur, intégré dans la section À propos de l'accueil ; cadrage par CSS sans retouche du fichier.
 - `python/outils.py` : JSON atomique, résumé, URL et réseau avec cache horaire.
 - `python/flux_rss.py` : extraction XML, filtre, dédoublonnage, tri et collecte tolérante aux pannes.
 - `python/projets_github.py` : transformation et collecte des dépôts publics hors forks.
