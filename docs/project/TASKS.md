@@ -119,3 +119,6 @@ T18 — Avis proposés et validation explicite — Terminée — Dépendances : 
 Quatre textes explicitement validés par l’utilisateur (« vazy »), activés dans config.json. Rendu PHP vérifié : quatre avis affichés, textes exacts et aucune erreur. Tests de refus implicite, échappement et absence de réattribution à un nouvel article déjà réussis. Transfert alwaysdata encore nécessaire pour mettre à jour le site distant.
 
 Vérifications : 16 tests Python et 47 contrôles HTTP isolés réussis ; syntaxe PHP et diff vérifiés. Chrome : quatre pages aux largeurs 1 440/768/390/320 px, parcours ouvert au clavier et sans débordement. Pas de déploiement distant effectué.
+
+Correction demandée du pied de page : remplacement du lien « Formulaire de contact » par « Me contacter par e-mail », avec le mailto validé partagé. La page pédagogique reste dans le dépôt, sans lien public vers elle lorsque l’adresse est valide. Modification CSS utilisateur préexistante laissée intacte.
+Vérifications du correctif : syntaxe PHP, 47 contrôles HTTP isolés et diff réussis ; footer actualisé dans le paquet ciblé. Transfert distant encore nécessaire.

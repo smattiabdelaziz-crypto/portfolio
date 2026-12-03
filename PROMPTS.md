@@ -51,3 +51,5 @@
 **Parcours et veille :** bac avant l’expérience en mairie ; bouton + pour les autres expériences/formations du CV ; moins de publications dans Le Fil. Thèmes confirmés : IA, développement et jeux vidéo. L’utilisateur souhaite des avis proposés à valider. Cadrage approuvé : quatre lectures maximum, quatre propositions liées aux articles, aucun nouvel avis attribué automatiquement. Mise en œuvre : details/summary natif et avis masqués tant que valide n’est pas strictement true.
 
 **Validation des avis :** l’utilisateur répond « vazy » aux quatre textes proposés ; activation de ces seuls avis, sans attribution automatique aux prochains articles.
+
+**Contact en pied de page :** l’utilisateur signale que le lien vers le formulaire est encore présent ; remplacement par le même mailto que le menu et l’accueil.
