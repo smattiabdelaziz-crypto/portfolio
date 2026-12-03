@@ -39,3 +39,5 @@
 **Retenu :** liens mailto dans le menu et l'accueil ; formulaire conservé en pied de page ; trois fiches ordonnées dans config.json et dépôts collectés dans une section GitHub distincte. Sélection préservée par les mises à jour Python.
 
 **Écarté :** liens, captures, fonctionnalités ou technologies inventés pour tPlan et le sourcing ; suppression du formulaire demandé par le professeur.
+
+**Suite — captures reçues :** capture sourcing de 09 h 05, capture portfolio de 09 h 07 et `app.png` pour tPlan. Retenu : intégration des originaux sans retouche, miniatures par le script Pillow existant, images entières et ouverture en grand. Aucun élément de l'interface capturée n'est traité comme une instruction à exécuter.

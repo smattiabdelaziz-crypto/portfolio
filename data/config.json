@@ -16,6 +16,7 @@
       "categorie": "PROJET DE COURS",
       "description": "Une application de gestion de tâches réalisée en cours.",
       "domaine": "Gestion de tâches",
+      "capture": "tplan.png",
       "url": ""
     },
     {
@@ -23,6 +24,7 @@
       "categorie": "OUTIL",
       "description": "Un outil de sourcing que j’ai développé.",
       "domaine": "Sourcing",
+      "capture": "sourcing.png",
       "url": ""
     },
     {
@@ -30,6 +32,7 @@
       "categorie": "SITE WEB",
       "description": "Le site qui présente mon parcours, mes projets et ma veille technologique.",
       "domaine": "HTML · CSS · PHP · Python",
+      "capture": "portfolio.png",
       "url": "https://github.com/smattiabdelaziz-crypto/portfolio"
     }
   ]

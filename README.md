@@ -35,7 +35,7 @@ Les scripts fonctionnent depuis n'importe quel dossier : les chemins sont calcul
 
 `data/config.json` contient le nom, `smattiabdelaziz-crypto`, les flux RSS, les mots-clés et `site_url`. Cette dernière vaut `http://localhost:8000` et devra être remplacée par l'URL HTTPS réelle avant une éventuelle publication, puis le sitemap régénéré.
 
-La configuration contient aussi l'adresse de contact et `projets_selection`, la sélection éditoriale tPlan, Outil de sourcing, Portfolio. Les boutons de contact ouvrent le client mail ; le formulaire pédagogique reste accessible en pied de page. La section « Sur GitHub » affiche toujours les dépôts collectés, séparément des trois fiches. Les futures captures pourront illustrer ces fiches ; aucun lien de dépôt n'est inventé pour les projets non encore partagés.
+La configuration contient aussi l'adresse de contact et `projets_selection`, la sélection éditoriale tPlan, Outil de sourcing, Portfolio. Les boutons de contact ouvrent le client mail ; le formulaire pédagogique reste accessible en pied de page. La section « Sur GitHub » affiche toujours les dépôts collectés, séparément des trois fiches. Les trois captures fournies illustrent les fiches, avec ouverture des originaux en grand et miniatures Pillow si disponibles ; aucun lien de dépôt n'est inventé pour les projets non encore partagés.
 
 - RSS : courts extraits, source, date et URL ; filtrage par mots-clés, dédoublonnage des URL sans paramètres de suivi, tri du plus récent au plus ancien.
 - GitHub : API publique paginée, sans forks ni dépôts privés ; aucun jeton requis.

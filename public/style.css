@@ -722,6 +722,22 @@ h3 {
     font:4rem var(--mono);
     color:#72c6b866
 }
+.project-art.project-preview {
+    display:block;
+    height:auto;
+    aspect-ratio:16 / 9;
+    background:var(--deep)
+}
+.project-preview img {
+    display:block;
+    width:100%;
+    height:100%;
+    object-fit:contain
+}
+.project-preview:hover {
+    outline:1px solid var(--accent);
+    outline-offset:-1px
+}
 .project-art-language {
     position:absolute;
     left:22px;

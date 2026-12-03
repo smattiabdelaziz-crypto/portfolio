@@ -67,6 +67,8 @@ def main():
                 _, projets, _ = requete("/projets.php")
                 titres = re.findall(r'<article class="project-card">.*?<h2>(.*?)</h2>', projets, re.S)
                 verifier(titres == ['tPlan', 'Outil de sourcing', 'Portfolio'], "trois projets dans l'ordre demandé")
+                for nom, image in [('tPlan', 'tplan.png'), ('Outil de sourcing', 'sourcing.png'), ('Portfolio', 'portfolio.png')]:
+                    verifier(f'alt="Interface de {nom}"' in projets and f'href="/img/projets/{image}"' in projets, 'capture correcte et agrandissement ' + nom)
                 verifier('&lt;script&gt;' in projets, "dépôt GitHub hostile échappé et conservé séparément")
                 fichier_projets = copie / 'data/projets.json'
                 projets_importes = fichier_projets.read_bytes()
@@ -79,6 +81,13 @@ def main():
                 configuration.write_text(json.dumps({**config, 'email': 'test@example.com\r\nBcc: autre@example.com'}))
                 _, html, _ = requete("/index.php")
                 verifier('href="mailto:' not in html and 'href="/contact.php"' in html, "e-mail invalide refusé et formulaire de secours")
+                configuration.write_text(json.dumps(config))
+                selection = [dict(p) for p in config['projets_selection']]
+                selection[0]['capture'] = '../../data/config.json'
+                selection[1]['capture'] = 'absente.png'
+                configuration.write_text(json.dumps({**config, 'projets_selection': selection}))
+                _, html, _ = requete('/projets.php')
+                verifier('src="../../' not in html and 'href="/img/projets/absente.png"' not in html and html.count('class="project-art" aria-hidden="true"') == 2, 'capture absente ou chemin hostile : illustration de secours')
                 configuration.write_text(json.dumps(config))
                 code, html, _ = requete("/blog.php?source=Source%20Test")
                 verifier('&lt;script&gt;' in html and "URL hostile" not in html, "filtre RSS et échappement")
