@@ -31,7 +31,7 @@ def main():
         (copie / "data").mkdir()
         shutil.copy(RACINE / "data" / "config.json", copie / "data" / "config.json")
         malveillant = '<script>alert("test")</script>'
-        (copie / "data" / "articles.json").write_text(json.dumps({"articles": [{"titre": malveillant, "url": "https://example.com/article", "source": "Source Test", "date": "2026-12-02T12:00:00Z", "resume": malveillant}, {"titre": "URL hostile", "url": "javascript:alert(1)", "source": "Autre", "date": "", "resume": ""}]}))
+        (copie / "data" / "articles.json").write_text(json.dumps({"articles": [{"titre": "Python " + malveillant, "url": "https://example.com/article", "source": "Source Test", "date": "2026-12-02T12:00:00Z", "resume": malveillant}, {"titre": "URL hostile", "url": "javascript:alert(1)", "source": "Autre", "date": "", "resume": ""}]}))
         (copie / "data" / "projets.json").write_text(json.dumps({"projets": [{"nom": malveillant, "url": "https://github.com/test/projet", "description": malveillant, "langage": "Python", "date": "2026-12-02T12:00:00Z"}]}))
         with socket.socket() as sock:
             sock.bind(("127.0.0.1", 0))
@@ -64,6 +64,8 @@ def main():
                     verifier('href="/contact.php"' in html and 'Formulaire de contact' in html, "formulaire accessible " + page)
                 _, accueil, _ = requete("/index.php")
                 verifier(accueil.count('href="mailto:smattiabdelaziz@gmail.com"') == 3, "trois liens e-mail sur l'accueil")
+                verifier(accueil.index('Baccalauréat général') < accueil.index('Au service de la vie locale'), 'bac avant expérience en mairie')
+                verifier('<details class="parcours-more">' in accueil and all(t in accueil for t in ['Stage en animation jeunesse', 'Certification en espagnol', 'Diplôme national du brevet', 'Stage d’observation en bureau d’études']), 'complément de parcours repliable')
                 _, projets, _ = requete("/projets.php")
                 titres = re.findall(r'<article class="project-card">.*?<h2>(.*?)</h2>', projets, re.S)
                 verifier(titres == ['tPlan', 'Outil de sourcing', 'Portfolio'], "trois projets dans l'ordre demandé")
@@ -91,6 +93,23 @@ def main():
                 configuration.write_text(json.dumps(config))
                 code, html, _ = requete("/blog.php?source=Source%20Test")
                 verifier('&lt;script&gt;' in html and "URL hostile" not in html, "filtre RSS et échappement")
+                fichier_articles = copie / 'data/articles.json'
+                articles_origine = fichier_articles.read_bytes()
+                articles = [{'titre': titre, 'resume': '', 'source': 'Source Test', 'date': '', 'url': 'https://example.com/' + str(i)} for i, titre in enumerate(['Python', 'Jeux vidéo', 'ChatGPT', 'Kotlin', 'PHP', 'Nintendo', 'Recette de cuisine'])]
+                fichier_articles.write_text(json.dumps({'articles': articles}))
+                configuration.write_text(json.dumps({**config, 'avis_articles': [{'url': articles[0]['url'], 'texte': malveillant, 'valide': False}]}))
+                _, html, _ = requete('/blog.php')
+                verifier(html.count('<article class="article-row">') == 4 and 'Recette de cuisine' not in html, 'quatre lectures maximum et thèmes ciblés')
+                verifier('article-opinion' not in html, 'avis non validé absent de la page publique')
+                configuration.write_text(json.dumps({**config, 'avis_articles': [{'url': articles[0]['url'], 'texte': malveillant, 'valide': True}]}))
+                _, html, _ = requete('/blog.php')
+                verifier('article-opinion' in html and '&lt;script&gt;' in html and malveillant not in html, 'avis validé lié à son URL et échappé')
+                articles[0]['url'] = 'https://example.com/nouveau'
+                fichier_articles.write_text(json.dumps({'articles': articles}))
+                _, html, _ = requete('/blog.php')
+                verifier('article-opinion' not in html, 'aucun avis réattribué à un nouvel article')
+                fichier_articles.write_bytes(articles_origine)
+                configuration.write_text(json.dumps(config))
                 code, html, _ = requete("/blog.php?source=Inconnue")
                 verifier("Aucun article" in html, "filtre inconnu")
                 code, html, _ = requete("/contact.php")

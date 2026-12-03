@@ -47,3 +47,5 @@
 **Correction visuelle :** « regle les probleme de chevauchement etc... », avec une capture Safari. Retenu : isoler les aperçus du flux du texte dans leur cadre, stabiliser les dimensions des cartes et versionner l'URL de la CSS. Vérification des limites réelles des images et textes dans Chrome et WebKit natif, sans changement des réglages de Safari.
 
 **Portrait :** l'utilisateur fournit `Portrait.png` et autorise son intégration à l'endroit jugé pertinent. Retenu : portrait dans la section À propos, près de la présentation personnelle ; original conservé sans retouche, cadrage CSS et disposition adaptée au mobile. Aucun EXIF présent dans le fichier fourni.
+
+**Parcours et veille :** bac avant l’expérience en mairie ; bouton + pour les autres expériences/formations du CV ; moins de publications dans Le Fil. Thèmes confirmés : IA, développement et jeux vidéo. L’utilisateur souhaite des avis proposés à valider. Cadrage approuvé : quatre lectures maximum, quatre propositions liées aux articles, aucun nouvel avis attribué automatiquement. Mise en œuvre : details/summary natif et avis masqués tant que valide n’est pas strictement true.

@@ -506,6 +506,35 @@ h3 {
     color:#e0e7ed;
     margin-bottom:7px
 }
+.parcours-more summary {
+    display:flex;
+    align-items:center;
+    gap:12px;
+    width:fit-content;
+    padding-block:22px;
+    cursor:pointer;
+    list-style:none;
+    color:var(--accent)
+}
+.parcours-more summary::-webkit-details-marker { display:none }
+.parcours-toggle {
+    display:grid;
+    place-items:center;
+    flex:0 0 34px;
+    height:34px;
+    border:1px solid currentColor;
+    border-radius:50%;
+    font-size:1.4rem
+}
+.parcours-toggle::before { content:"+" }
+.parcours-more[open] .parcours-toggle::before { content:"−" }
+.article-opinion {
+    margin:20px 0;
+    padding:12px 18px;
+    border-left:2px solid var(--accent)
+}
+.article-opinion p { color:var(--ink); font-style:italic }
+.article-opinion cite { color:var(--muted); font-size:.875rem; font-style:normal }
 .commitment-section {
     background:#132235;
     border-block:1px solid var(--line)

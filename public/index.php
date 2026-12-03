@@ -37,9 +37,18 @@ require __DIR__ . '/../src/header.php';
     <div class="timeline">
         <article class="timeline-row"><span class="timeline-date">DEPUIS SEPT. 2026</span><div><span class="pill">FORMATION</span><h3>Concepteur développeur d’applications</h3><p class="place">Institut G4 · Lyon</p><p>Première année de Bachelor : développer mes bases et apprendre à construire des applications.</p></div></article>
         <article class="timeline-row"><span class="timeline-date">DEPUIS SEPT. 2026</span><div><span class="pill">EXPÉRIENCE</span><h3>Assistant e-commerce et outils numériques</h3><p class="place">La Touche Raffinée</p><p>Une expérience au croisement du commerce en ligne et du numérique.</p></div></article>
-        <article class="timeline-row"><span class="timeline-date">AOÛT 2024 — JUIN 2026</span><div><span class="pill">EXPÉRIENCE</span><h3>Au service de la vie locale</h3><p class="place">Mairie de L’Isle-d’Abeau</p><p>Animation jeunesse, propreté et mise en place d’infrastructures pour les événements.</p></div></article>
         <article class="timeline-row"><span class="timeline-date">JUILLET 2026</span><div><span class="pill">FORMATION</span><h3>Baccalauréat général</h3><p class="place">Lycée Philibert Delorme</p><p>Spécialités mathématiques et numérique et sciences de l’informatique. Section européenne espagnol.</p></div></article>
+        <article class="timeline-row"><span class="timeline-date">AOÛT 2024 — JUIN 2026</span><div><span class="pill">EXPÉRIENCE</span><h3>Au service de la vie locale</h3><p class="place">Mairie de L’Isle-d’Abeau</p><p>Animation jeunesse, propreté et mise en place d’infrastructures pour les événements.</p></div></article>
     </div>
+    <details class="parcours-more">
+        <summary><span class="parcours-toggle" aria-hidden="true"></span> Autres expériences et formations</summary>
+        <div class="timeline">
+            <article class="timeline-row"><span class="timeline-date">JUIN 2024</span><div><span class="pill">EXPÉRIENCE</span><h3>Stage en animation jeunesse</h3><p class="place">Mairie de L’Isle-d’Abeau</p><p>Une première immersion dans l’animation et le travail en équipe auprès des jeunes.</p></div></article>
+            <article class="timeline-row"><span class="timeline-date">JUIN 2024</span><div><span class="pill">FORMATION</span><h3>Certification en espagnol · A2</h3><p class="place">Lycée Philibert Delorme</p></div></article>
+            <article class="timeline-row"><span class="timeline-date">JUILLET 2023</span><div><span class="pill">FORMATION</span><h3>Diplôme national du brevet</h3><p class="place">Collège Robert Doisneau</p><p>Mention très bien.</p></div></article>
+            <article class="timeline-row"><span class="timeline-date">DÉCEMBRE 2022</span><div><span class="pill">EXPÉRIENCE</span><h3>Stage d’observation en bureau d’études</h3><p class="place">Arcadis · Villeurbanne</p><p>Découverte du fonctionnement d’un bureau d’études techniques.</p></div></article>
+        </div>
+    </details>
 </section>
 <section class="commitment-section"><div class="container section">
     <div class="section-heading"><div><p class="eyebrow">AU-DELÀ DU CODE</p><h2>Le sens du collectif<span class="accent">.</span></h2></div><p class="section-aside">Deux engagements qui comptent pour moi.</p></div>

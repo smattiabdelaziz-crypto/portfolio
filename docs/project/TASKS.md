@@ -106,3 +106,16 @@ Accueil confirmé par capture utilisateur à 15 h 42, puis contrôles HTTP réel
 T10 est vérifiée. La tâche distante alwaysdata n° 41012 est créée et active. La commande utilise les chemins absolus du Python du venv et de `python/maj.py`, sans dépendre d'une syntaxe de shell ; répertoire de travail demandé : `portfolio/`. Les traces sont conservées dans `data/maj.log` et dans le journal de l'hébergeur.
 
 À 15 h 49, la fréquence affichée était initialement d'une minute. Après correction guidée, la capture de 15 h 54 confirme `0 * * * *` et la tâche non suspendue. Les journaux communiqués à 15 h 55 prouvent des exécutions automatiques à 15 h 49, 15 h 50, 15 h 51 et 15 h 52, toutes avec cinq étapes réussies et code de sortie 0. Le rapport traite le message fictif de validation, les quatre pages du sitemap et une vignette ; 11 articles sont sélectionnés et aucun dépôt GitHub public disponible. Ces exécutions précèdent la correction horaire. T11 reste `À vérifier` uniquement pour l'observation du premier déclenchement suivant le réglage `0 * * * *` ; aucune nouvelle modification n'est nécessaire à ce stade.
+
+## Parcours et Fil — 3 décembre 2026
+
+T16 — Parcours et bouton + — Terminée — Dépendances : cadrage validé
+Bac avant mairie ; quatre entrées supplémentaires du CV dans un élément details/summary natif. Ordre, contenu, ouverture au clavier et absence de débordement vérifiés.
+
+T17 — Quatre lectures sur les thèmes choisis — Terminée — Dépendances : T16
+Affichage limité après filtrage par source ; mots-clés IA/développement/jeux vidéo communs à la collecte et à l’affichage. Dates conservées. Nouvelle collecte tentée mais réseau indisponible : données précédentes préservées, aucune actualisation prétendue. Aucun article de jeux vidéo dans la sélection enregistrée actuelle ; les prochains flux pourront en fournir.
+
+T18 — Avis proposés et validation explicite — À vérifier — Dépendances : T17, validation utilisateur des quatre textes
+Quatre propositions dans config.json avec valide=false ; rendu sécurisé prêt mais avis absents du site public tant qu’ils ne sont pas validés. Tests de refus implicite, échappement et absence de réattribution à un nouvel article réussis. Validation éditoriale encore attendue.
+
+Vérifications : 16 tests Python et 47 contrôles HTTP isolés réussis ; syntaxe PHP et diff vérifiés. Chrome : quatre pages aux largeurs 1 440/768/390/320 px, parcours ouvert au clavier et sans débordement. Pas de déploiement distant effectué.

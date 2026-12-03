@@ -6,11 +6,11 @@
 - `.gitignore` : exclusion des données privées, caches et environnement virtuel.
 - `requirements.txt` : dépendance Pillow pour les images.
 - `docs/project/{PLAN,TASKS,FILE_INDEX}.md` : cadrage, suivi, inventaire.
-- `data/config.json` : identité, adresse de contact, sélection éditoriale des trois projets, compte GitHub, flux, mots-clés et URL du site.
+- `data/config.json` : identité, adresse de contact, sélection éditoriale des trois projets, compte GitHub, flux, mots-clés IA/développement/jeux vidéo, avis par URL avec validation explicite et URL du site.
 - `src/functions.php` : lecture JSON, validation et stockage du contact, échappement et URL.
 - `src/header.php`, `src/footer.php` : structure, métadonnées et navigation partagées.
-- `public/index.php` : présentation, parcours, compétences et engagements.
-- `public/projets.php` : sélection tPlan/sourcing/portfolio puis dépôts GitHub ; `public/blog.php` : RSS et filtre par source.
+- `public/index.php` : présentation, parcours principal et complément repliable, compétences et engagements.
+- `public/projets.php` : sélection tPlan/sourcing/portfolio puis dépôts GitHub ; `public/blog.php` : RSS limité à quatre lectures par filtre, thèmes choisis et avis validés échappés.
 - `public/contact.php` : formulaire avec validation serveur, CSRF et notice de stockage privé.
 - `public/.htaccess` : index PHP, refus des listes de répertoires et fichiers de travail sur Apache.
 - `public/style.css`, `public/app.js` : styles responsive et navigation mobile.

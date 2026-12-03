@@ -5,11 +5,46 @@
   "linkedin": "https://www.linkedin.com/in/abdelaziz-smatti/",
   "site_url": "http://localhost:8000",
   "rss": [
-    {"nom": "Numerama", "url": "https://www.numerama.com/feed/"},
-    {"nom": "Frandroid", "url": "https://www.frandroid.com/feed"},
-    {"nom": "Developpez.com", "url": "https://www.developpez.com/index/rss"}
+    {
+      "nom": "Numerama",
+      "url": "https://www.numerama.com/feed/"
+    },
+    {
+      "nom": "Frandroid",
+      "url": "https://www.frandroid.com/feed"
+    },
+    {
+      "nom": "Developpez.com",
+      "url": "https://www.developpez.com/index/rss"
+    }
   ],
-  "mots_cles": ["python", "php", "dévelop", "develop", "intelligence artificielle", "cyber", "logiciel", "programmation", "open source", "github", "données", "informatique"],
+  "mots_cles": [
+    "python",
+    "php",
+    "développement",
+    "developpement",
+    "programmation",
+    "open source",
+    "github",
+    "kotlin",
+    "javascript",
+    "intelligence artificielle",
+    "chatgpt",
+    "anthropic",
+    "copilot",
+    "gpt-",
+    "jeux vidéo",
+    "jeu vidéo",
+    "gaming",
+    "nintendo",
+    "playstation",
+    "xbox",
+    "steam",
+    " ia ",
+    "l’ia",
+    "l'ia",
+    "youtrack"
+  ],
   "projets_selection": [
     {
       "nom": "tPlan",
@@ -34,6 +69,28 @@
       "domaine": "HTML · CSS · PHP · Python",
       "capture": "portfolio.png",
       "url": "https://github.com/smattiabdelaziz-crypto/portfolio"
+    }
+  ],
+  "avis_articles": [
+    {
+      "url": "https://jetbrains.developpez.com/actu/389679/La-version-2-4-0-du-langage-de-programmation-Kotlin-est-disponible-avec-la-prise-en-charge-de-Java-26-des-paquets-Swift-en-tant-que-dependances-et-la-compatibilite-avec-Gradle-9-5-0/",
+      "texte": "Découvrir comment les langages évoluent me donne envie d’élargir mes compétences au-delà de Python et de PHP.",
+      "valide": false
+    },
+    {
+      "url": "https://www.numerama.com/cyberguerre/2389615-le-monde-du-cyber-a-fondamentalement-change-gpt-6-2-astra-a-craque-le-test-de-piratage-le-plus-dur-des-autorites-britanniques.html",
+      "texte": "Les progrès de l’IA m’intéressent, surtout quand ils rappellent l’importance de sécuriser les applications que l’on développe.",
+      "valide": false
+    },
+    {
+      "url": "https://intelligence-artificielle.developpez.com/actu/389667/-Cette-epoque-est-revolue-Desormais-on-decrit-les-applis-a-une-IA-en-langue-naturelle-un-haut-responsable-de-Microsoft-estime-que-lire-et-ecrire-le-code-n-est-plus-necessaire-a-l-instar-de-l-assembleur/",
+      "texte": "L’IA peut m’aider à avancer, mais je veux comprendre le code que je produis pour savoir le tester et le corriger.",
+      "valide": false
+    },
+    {
+      "url": "https://jetbrains.developpez.com/actu/389657/JetBrains-annonce-YouTrack-2026-3-la-derniere-version-de-son-logiciel-de-suivi-des-bogues-de-gestion-des-tickets-et-de-gestion-de-projet-avec-l-IA-selon-vos-conditions/",
+      "texte": "Avec tPlan, j’ai pris goût aux outils d’organisation : je suis curieux de voir comment l’IA peut les rendre plus utiles au quotidien.",
+      "valide": false
     }
   ]
 }
