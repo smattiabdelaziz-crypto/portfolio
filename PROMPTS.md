@@ -49,3 +49,5 @@
 **Portrait :** l'utilisateur fournit `Portrait.png` et autorise son intégration à l'endroit jugé pertinent. Retenu : portrait dans la section À propos, près de la présentation personnelle ; original conservé sans retouche, cadrage CSS et disposition adaptée au mobile. Aucun EXIF présent dans le fichier fourni.
 
 **Parcours et veille :** bac avant l’expérience en mairie ; bouton + pour les autres expériences/formations du CV ; moins de publications dans Le Fil. Thèmes confirmés : IA, développement et jeux vidéo. L’utilisateur souhaite des avis proposés à valider. Cadrage approuvé : quatre lectures maximum, quatre propositions liées aux articles, aucun nouvel avis attribué automatiquement. Mise en œuvre : details/summary natif et avis masqués tant que valide n’est pas strictement true.
+
+**Validation des avis :** l’utilisateur répond « vazy » aux quatre textes proposés ; activation de ces seuls avis, sans attribution automatique aux prochains articles.

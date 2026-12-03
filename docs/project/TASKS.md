@@ -115,7 +115,7 @@ Bac avant mairie ; quatre entrées supplémentaires du CV dans un élément deta
 T17 — Quatre lectures sur les thèmes choisis — Terminée — Dépendances : T16
 Affichage limité après filtrage par source ; mots-clés IA/développement/jeux vidéo communs à la collecte et à l’affichage. Dates conservées. Nouvelle collecte tentée mais réseau indisponible : données précédentes préservées, aucune actualisation prétendue. Aucun article de jeux vidéo dans la sélection enregistrée actuelle ; les prochains flux pourront en fournir.
 
-T18 — Avis proposés et validation explicite — À vérifier — Dépendances : T17, validation utilisateur des quatre textes
-Quatre propositions dans config.json avec valide=false ; rendu sécurisé prêt mais avis absents du site public tant qu’ils ne sont pas validés. Tests de refus implicite, échappement et absence de réattribution à un nouvel article réussis. Validation éditoriale encore attendue.
+T18 — Avis proposés et validation explicite — Terminée — Dépendances : T17, validation utilisateur des quatre textes
+Quatre textes explicitement validés par l’utilisateur (« vazy »), activés dans config.json. Rendu PHP vérifié : quatre avis affichés, textes exacts et aucune erreur. Tests de refus implicite, échappement et absence de réattribution à un nouvel article déjà réussis. Transfert alwaysdata encore nécessaire pour mettre à jour le site distant.
 
 Vérifications : 16 tests Python et 47 contrôles HTTP isolés réussis ; syntaxe PHP et diff vérifiés. Chrome : quatre pages aux largeurs 1 440/768/390/320 px, parcours ouvert au clavier et sans débordement. Pas de déploiement distant effectué.
