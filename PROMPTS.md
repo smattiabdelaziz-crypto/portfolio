@@ -55,3 +55,5 @@
 **Contact en pied de page :** l’utilisateur signale que le lien vers le formulaire est encore présent ; remplacement par le même mailto que le menu et l’accueil.
 
 **Navigation persistante :** garder la navbar visible pendant le défilement. Complément au position:sticky ajouté par l’utilisateur : top:0, fond bleu opaque et espace pour les ancres. Vérifié dans Chrome sur les quatre pages à 1 440/768/390/320 px, menu mobile accessible en bas de page et aucun débordement.
+
+**Présentation professionnelle des projets :** appliquer à tPlan et au portfolio le même soin éditorial qu’à l’outil de sourcing. Remplacer « PROJET DE COURS » et les descriptions génériques par l’usage concret (calendrier, tâches, notes) et les compétences démontrées (interface mobile, veille automatisée), sans inventer de résultats ni de contexte professionnel.

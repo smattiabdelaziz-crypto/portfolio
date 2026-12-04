@@ -48,8 +48,8 @@
   "projets_selection": [
     {
       "nom": "tPlan",
-      "categorie": "PROJET DE COURS",
-      "description": "Une application de gestion de tâches réalisée en cours.",
+      "categorie": "APPLICATION D’ORGANISATION",
+      "description": "J’ai conçu tPlan pour réunir calendrier, gestion de tâches et bloc-notes dans une seule application, et faciliter l’organisation des activités personnelles et professionnelles.",
       "domaine": "Gestion de tâches",
       "capture": "tplan.png",
       "url": ""
@@ -64,8 +64,8 @@
     },
     {
       "nom": "Portfolio",
-      "categorie": "SITE WEB",
-      "description": "Le site qui présente mon parcours, mes projets et ma veille technologique.",
+      "categorie": "DÉVELOPPEMENT WEB",
+      "description": "J’ai conçu et développé ce portfolio pour présenter mes réalisations et mon parcours aux recruteurs. Il associe une interface adaptée aux écrans mobiles à une veille technologique automatisée en Python.",
       "domaine": "HTML · CSS · PHP · Python",
       "capture": "portfolio.png",
       "url": "https://github.com/smattiabdelaziz-crypto/portfolio"
