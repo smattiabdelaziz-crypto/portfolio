@@ -59,3 +59,5 @@
 **Présentation professionnelle des projets :** appliquer à tPlan et au portfolio le même soin éditorial qu’à l’outil de sourcing. Remplacer « PROJET DE COURS » et les descriptions génériques par l’usage concret (calendrier, tâches, notes) et les compétences démontrées (interface mobile, veille automatisée), sans inventer de résultats ni de contexte professionnel.
 
 **Précision tPlan :** réalisation en groupe ; retirer « J’ai conçu » et présenter les fonctionnalités sans revendiquer une conception individuelle ni inventer le rôle de l’utilisateur.
+
+**Synchronisation GitHub du 4 décembre :** demande explicite de publier toutes les modifications locales. Vérifications Python/PHP/HTTP/livraison et syntaxe JS réussies. Contrôle HTTP des captures adapté aux URL versionnées ; nouvelle capture portfolio et mises à jour des langages incluses. Données privées, caches et livraisons générées exclus du commit. Ancienne livraison préservée avant régénération sans formulaire.

@@ -1,6 +1,5 @@
 """Vérification HTTP isolée : copie temporaire, serveur éphémère, aucun vrai message."""
 
-import csv
 import http.cookiejar
 import json
 import re
@@ -55,12 +54,12 @@ def main():
                         break
                     except OSError:
                         time.sleep(.1)
-                for page in ("/index.php", "/projets.php", "/blog.php", "/contact.php"):
+                for page in ("/index.php", "/projets.php", "/blog.php"):
                     code, html, headers = requete(page)
                     verifier(code == 200 and '<html lang="fr">' in html, "page " + page)
                     verifier('Content-Security-Policy' in headers, "CSP " + page)
                     verifier(malveillant not in html, "XSS échappé " + page)
-                    verifier('href="mailto:smattiabdelaziz@gmail.com"' in html, "contact e-mail " + page)
+                    verifier('href="mailto:smattiabdelaziz@gmail.com"' in html and '/contact.php' not in html, "contact e-mail sans lien obsolète " + page)
                     verifier('class="text-link" href="mailto:smattiabdelaziz@gmail.com">Me contacter par e-mail</a>' in html and 'Formulaire de contact' not in html, "contact e-mail en pied de page " + page)
                 _, accueil, _ = requete("/index.php")
                 verifier(accueil.count('href="mailto:smattiabdelaziz@gmail.com"') == 4, "quatre liens e-mail sur l'accueil")
@@ -70,7 +69,7 @@ def main():
                 titres = re.findall(r'<article class="project-card">.*?<h2>(.*?)</h2>', projets, re.S)
                 verifier(titres == ['tPlan', 'Outil de sourcing', 'Portfolio'], "trois projets dans l'ordre demandé")
                 for nom, image in [('tPlan', 'tplan.png'), ('Outil de sourcing', 'sourcing.png'), ('Portfolio', 'portfolio.png')]:
-                    verifier(f'alt="Interface de {nom}"' in projets and f'href="/img/projets/{image}"' in projets, 'capture correcte et agrandissement ' + nom)
+                    verifier(f'alt="Interface de {nom}"' in projets and re.search(r'href="/img/projets/' + re.escape(image) + r'\?v=\d+"', projets), 'capture correcte, versionnée et agrandissement ' + nom)
                 verifier('&lt;script&gt;' in projets, "dépôt GitHub hostile échappé et conservé séparément")
                 fichier_projets = copie / 'data/projets.json'
                 projets_importes = fichier_projets.read_bytes()
@@ -82,7 +81,10 @@ def main():
                 config = json.loads(configuration.read_text())
                 configuration.write_text(json.dumps({**config, 'email': 'test@example.com\r\nBcc: autre@example.com'}))
                 _, html, _ = requete("/index.php")
-                verifier('href="mailto:' not in html and 'href="/contact.php"' in html, "e-mail invalide refusé et formulaire de secours")
+                verifier('href="mailto:' not in html and '/contact.php' not in html and f'class="text-link" href="{config["linkedin"]}">Discutons de votre projet</a>' in html, "e-mail invalide refusé et repli LinkedIn")
+                configuration.write_text(json.dumps({**config, 'email': '', 'linkedin': 'javascript:alert(1)'}))
+                _, html, _ = requete("/index.php")
+                verifier('href="mailto:' not in html and 'href="javascript:' not in html and 'class="text-link" href="/index.php">Discutons de votre projet</a>' in html, "adresse absente et LinkedIn hostile : repli vers accueil")
                 configuration.write_text(json.dumps(config))
                 selection = [dict(p) for p in config['projets_selection']]
                 selection[0]['capture'] = '../../data/config.json'
@@ -112,21 +114,10 @@ def main():
                 configuration.write_text(json.dumps(config))
                 code, html, _ = requete("/blog.php?source=Inconnue")
                 verifier("Aucun article" in html, "filtre inconnu")
-                code, html, _ = requete("/contact.php")
-                token = re.search(r'name="csrf" value="([a-f0-9]+)"', html).group(1)
-                valeurs = {"nom": "Personne Test", "email": "test@example.com", "message": "Message fictif de vérification HTTP."}
-                code, html, _ = requete("/contact.php", valeurs)
-                verifier(code == 422 and not (copie / "data/messages.csv").exists(), "POST sans CSRF refusé")
-                code, html, _ = requete("/contact.php", {**valeurs, "csrf": token, "email": "invalide"})
-                verifier(code == 422 and 'aria-invalid="true"' in html, "validation serveur")
-                code, html, _ = requete("/contact.php", {**valeurs, "csrf": token})
-                verifier(code == 200 and "Merci pour ton message" in html, "message valide et redirection")
-                code, html, _ = requete("/contact.php")
-                nouveau_token = re.search(r'name="csrf" value="([a-f0-9]+)"', html).group(1)
-                code, html, _ = requete("/contact.php", {**valeurs, "csrf": nouveau_token})
-                verifier(code == 422 and "Patiente une minute" in html, "limitation par session")
-                with (copie / "data/messages.csv").open(newline="") as fichier:
-                    verifier(len(list(csv.DictReader(fichier))) == 1, "un seul message conservé")
+                for valeurs in (None, {"nom": "Personne Test", "email": "test@example.com", "message": "Message fictif."}):
+                    code, html, _ = requete("/contact.php", valeurs)
+                    verifier(code == 404 and '<form' not in html, "ancienne page contact refusée en " + ("GET" if valeurs is None else "POST"))
+                verifier(not (copie / "data/messages.csv").exists(), "aucun message créé via l'ancienne page")
                 for page in ("/data/messages.csv", "/data/config.json", "/src/functions.php", "/../data/messages.csv"):
                     verifier(requete(page)[0] == 404, "fichier privé inaccessible " + page)
                 journal.flush()

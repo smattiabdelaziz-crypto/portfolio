@@ -18,11 +18,71 @@ sort($sources);
 $source = champ($_GET, 'source');
 $filtres = array_slice(array_values(array_filter($articles, fn ($a) => $source === '' || ($a['source'] ?? '') === $source)), 0, 4);
 ?>
-<section class="container page-intro blog-intro"><div><p class="eyebrow">MA VEILLE TECHNOLOGIQUE</p><h1>Le Fil<span class="accent">.</span></h1><p class="page-lead">Garder un œil sur ce qui change.<br>Quatre lectures maximum autour de mes centres d’intérêt.</p></div><div class="rss-emblem" aria-hidden="true">RSS<span>LECTURE EN COURS</span></div><div class="intro-meta"><span>IA · DÉVELOPPEMENT · JEUX VIDÉO</span><?php if ($donnees['mis_a_jour'] ?? ''): ?><span>Collecte du <?= e(date_fr($donnees['mis_a_jour'])) ?></span><?php endif; ?></div></section>
-<section class="container page-content" aria-label="Actualités">
-    <div class="filter-bar"><nav class="source-filters" aria-label="Filtrer les articles par source"><a href="/blog.php"<?= $source === '' ? ' aria-current="page"' : '' ?>>Toutes les sources</a><?php foreach ($sources as $nomSource): ?><a href="/blog.php?<?= e(http_build_query(['source' => $nomSource])) ?>"<?= $source === $nomSource ? ' aria-current="page"' : '' ?>><?= e($nomSource) ?></a><?php endforeach; ?></nav><span class="results-count"><?= e(count($filtres)) ?> article<?= count($filtres) > 1 ? 's' : '' ?></span></div>
-    <?php if (!$filtres): ?><div class="empty-state"><span class="empty-symbol" aria-hidden="true">≈</span><h2><?= $source === '' ? 'Le Fil attend sa première collecte.' : 'Aucun article pour cette source.' ?></h2><p><?= $source === '' ? 'Les actualités apparaîtront après la prochaine synchronisation des flux. Cette veille se concentre sur l’intelligence artificielle, le développement et les jeux vidéo.' : 'Reviens à toutes les sources pour découvrir les autres actualités.' ?></p><?php if ($source !== ''): ?><a class="button secondary" href="/blog.php">Toutes les sources</a><?php endif; ?></div>
-    <?php else: ?><div class="article-list"><?php foreach ($filtres as $article): if (!url_sure($article['url'] ?? '')) { continue; } ?><article class="article-row"><div class="article-meta"><a class="source-name" href="/blog.php?<?= e(http_build_query(['source' => $article['source'] ?? ''])) ?>"><?= e($article['source'] ?? '') ?></a><span><?= e(date_fr($article['date'] ?? '')) ?></span></div><div><h2><a href="<?= e(url_sure($article['url'])) ?>" target="_blank" rel="noopener noreferrer"><?= e($article['titre'] ?? '') ?></a></h2><p><?= e($article['resume'] ?? '') ?></p><?php if (isset($avisValides[$article['url']])): ?><blockquote class="article-opinion"><p>« <?= e($avisValides[$article['url']]) ?> »</p><cite>Mon regard · Abdelaziz</cite></blockquote><?php endif; ?><a class="text-link" href="<?= e(url_sure($article['url'])) ?>" target="_blank" rel="noopener noreferrer">Lire chez <?= e($article['source'] ?? 'la source') ?></a></div><span class="article-mark" aria-hidden="true">/</span></article><?php endforeach; ?></div><?php endif; ?>
+
+<section class="container page-intro blog-intro">
+    <div>
+        <p class="eyebrow">MA VEILLE TECHNOLOGIQUE</p>
+        <h1>Le Fil<span class="accent">.</span></h1>
+        <p class="page-lead">Garder un œil sur ce qui change.</p>
+    </div>
+    <div class="rss-emblem" aria-hidden="true">
+        RSS<span>LECTURE EN COURS</span>
+    </div>
+    <div class="intro-meta">
+        <span>IA · DÉVELOPPEMENT · JEUX VIDÉO</span>
+        <?php if ($donnees['mis_a_jour'] ?? ''): ?>
+            <span>Collecte du <?= e(date_fr($donnees['mis_a_jour'])) ?></span>
+        <?php endif; ?>
+    </div>
 </section>
-<aside class="container note-panel"><span class="note-symbol" aria-hidden="true">≈</span><div><h2>Une veille, plusieurs regards.</h2><p>Les titres et courts extraits proviennent de flux RSS publics. Chaque lien mène à l’article original et à son éditeur. La collecte est limitée à une mise à jour par heure.</p></div></aside>
+
+<section class="container page-content" aria-label="Actualités">
+    <div class="filter-bar">
+        <nav class="source-filters" aria-label="Filtrer les articles par source">
+            <a href="/blog.php"<?= $source === '' ? ' aria-current="page"' : '' ?>>Toutes les sources</a>
+            <?php foreach ($sources as $nomSource): ?>
+                <a href="/blog.php?<?= e(http_build_query(['source' => $nomSource])) ?>"<?= $source === $nomSource ? ' aria-current="page"' : '' ?>><?= e($nomSource) ?></a>
+            <?php endforeach; ?>
+        </nav>
+        <span class="results-count"><?= e(count($filtres)) ?> article<?= count($filtres) > 1 ? 's' : '' ?></span>
+    </div>
+    <?php if (!$filtres): ?>
+        <div class="empty-state">
+            <span class="empty-symbol" aria-hidden="true">≈</span>
+            <h2><?= $source === '' ? 'Le Fil attend sa première collecte.' : 'Aucun article pour cette source.' ?></h2>
+            <p><?= $source === '' ? 'Les actualités apparaîtront après la prochaine synchronisation des flux. Cette veille se concentre sur l’intelligence artificielle, le développement et les jeux vidéo.' : 'Reviens à toutes les sources pour découvrir les autres actualités.' ?></p>
+            <?php if ($source !== ''): ?>
+                <a class="button secondary" href="/blog.php">Toutes les sources</a>
+            <?php endif; ?>
+        </div>
+    <?php else: ?>
+        <div class="article-list">
+            <?php foreach ($filtres as $article): ?>
+                <?php
+                if (!url_sure($article['url'] ?? '')) {
+                    continue;
+                }
+                ?>
+                <article class="article-row">
+                    <div class="article-meta">
+                        <a class="source-name" href="/blog.php?<?= e(http_build_query(['source' => $article['source'] ?? ''])) ?>"><?= e($article['source'] ?? '') ?></a>
+                        <span><?= e(date_fr($article['date'] ?? '')) ?></span>
+                    </div>
+                    <div>
+                        <h2><a href="<?= e(url_sure($article['url'])) ?>" target="_blank" rel="noopener noreferrer"><?= e($article['titre'] ?? '') ?></a></h2>
+                        <p><?= e($article['resume'] ?? '') ?></p>
+                        <?php if (isset($avisValides[$article['url']])): ?>
+                            <blockquote class="article-opinion">
+                                <p>« <?= e($avisValides[$article['url']]) ?> »</p>
+                                <cite>Mon regard · Abdelaziz</cite>
+                            </blockquote>
+                        <?php endif; ?>
+                        <a class="text-link" href="<?= e(url_sure($article['url'])) ?>" target="_blank" rel="noopener noreferrer">Lire chez <?= e($article['source'] ?? 'la source') ?></a>
+                    </div>
+                    <span class="article-mark" aria-hidden="true">/</span>
+                </article>
+            <?php endforeach; ?>
+        </div>
+    <?php endif; ?>
+</section>
 <?php require __DIR__ . '/../src/footer.php'; ?>

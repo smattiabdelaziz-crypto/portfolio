@@ -122,3 +122,16 @@ Vérifications : 16 tests Python et 47 contrôles HTTP isolés réussis ; syntax
 
 Correction demandée du pied de page : remplacement du lien « Formulaire de contact » par « Me contacter par e-mail », avec le mailto validé partagé. La page pédagogique reste dans le dépôt, sans lien public vers elle lorsque l’adresse est valide. Modification CSS utilisateur préexistante laissée intacte.
 Vérifications du correctif : syntaxe PHP, 47 contrôles HTTP isolés et diff réussis ; footer actualisé dans le paquet ciblé. Transfert distant encore nécessaire.
+
+## Nettoyage validé le 3 décembre 2026
+
+T19 — Espaces et retours à la ligne — Terminée — Dépendances : aucune
+Livrable : pages PHP, gabarits, CSS et JS lisibles. Validation : structure et contenu préservés, syntaxe valide, modification utilisateur conservée.
+
+T20 — Retirer la page contact — Terminée — Dépendances : T19
+Livrable : trois pages, mailto et repli LinkedIn, sitemap cohérent. Validation : aucun lien actif vers l'ancienne page, GET/POST refusés et données privées préservées.
+
+T21 — Vérifier et documenter — Terminée — Dépendances : T20
+Livrable : tests adaptés et documentation courante synchronisée. Validation : tests Python/PHP/HTTP/livraison, syntaxe PHP/JS et diff relu.
+
+Vérifications T19–T21 : 16 tests Python et 27 contrôles PHP de stockage pédagogique réussis ; 41 contrôles HTTP isolés réussis, dont mailto, replis sûrs, ancienne page refusée en GET/POST et données privées inaccessibles. Syntaxe des sept fichiers PHP restants (tests inclus), JavaScript et `git diff --check` valides. Sitemap local régénéré avec trois URL. Archive contrôlée sur une copie temporaire neuve : trois pages, aucun contact.php ni donnée privée ; anciennes livraisons locales préservées. Comparaison avant/après des trois HTML rendus : mêmes balises, attributs et textes, sauf la mention volontaire « Trois pages » et la version du fichier CSS. Tokens CSS préservés hors règles du formulaire, JavaScript inchangé hors espaces. Suppression utilisateur de la légende préservée. Aucun contrôle visuel dans un navigateur ni déploiement distant effectué ; l’ancien contact.php devra aussi être retiré du serveur lors du prochain transfert, comme précisé dans le guide.

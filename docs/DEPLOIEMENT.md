@@ -77,7 +77,7 @@ expose_php = Off
 post_max_size = 64K
 ```
 
-Enregistrer après le transfert et la préparation réussie. Dans l'onglet **SSL**, activer **Forcer HTTPS**, puis enregistrer. Laisser le WAF de l'hébergeur activé ; ne pas activer de cache pour les réponses du formulaire.
+Enregistrer après le transfert et la préparation réussie. Dans l'onglet **SSL**, activer **Forcer HTTPS**, puis enregistrer. Laisser le WAF de l'hébergeur activé.
 
 Source : [forcer HTTPS](https://help.alwaysdata.com/en/docs/web-hosting/sites/ssl-tls/redirect-http-to-https/).
 
@@ -95,15 +95,15 @@ Source : [tâches planifiées](https://help.alwaysdata.com/en/docs/web-hosting/t
 
 ## 6. Contrôles publics
 
-- Les quatre pages s'affichent et la navigation fonctionne sur ordinateur et mobile.
+- Les trois pages s'affichent et la navigation fonctionne sur ordinateur et mobile.
 - `http://abdelaziz-smatti.alwaysdata.net` redirige vers HTTPS.
-- `/sitemap.xml` contient les quatre URL en HTTPS.
+- `/sitemap.xml` contient les trois URL en HTTPS.
 - `/data/messages.csv`, `/data/config.json`, `/src/functions.php` sont refusés (403 ou 404), sans afficher de fichier privé.
-- Un message fictif identifié est accepté ; le CSV ne doit être consulté que via SSH, jamais depuis le navigateur public. Vérifier le cookie de session `Secure`, `HttpOnly`, `SameSite=Lax` dans le navigateur HTTPS.
+- Les boutons de contact ouvrent le client mail ; `/contact.php` doit répondre 404 en GET et en POST. Lors d’une mise à jour d’une ancienne version, retirer aussi l’ancien fichier `public/contact.php` sur le serveur après sauvegarde ; recopier les fichiers ne le supprime pas automatiquement. Ne pas toucher aux messages privés.
 - Le filtre des sources RSS fonctionne. Aucun dépôt public n'était disponible à la dernière collecte du compte GitHub ; ne pas afficher de faux projets.
 - Confirmer une exécution réelle de la tâche horaire et ses cinq étapes.
 
-Le formulaire ne transmet aucun e-mail. Les messages sont privés et limités à 1 Mio au total, avec dix acceptations au maximum par minute pour tout le site, en plus du délai par session. À saturation, le message d'indisponibilité s'affiche : lire et traiter les messages puis décider de leur archivage/suppression, sans automatiser une suppression de données. Supprimer manuellement les messages et rapports devenus inutiles après traitement. Toute demande de suppression peut arriver via LinkedIn comme indiqué au visiteur.
+La page du formulaire a été retirée. Les éventuels anciens messages et rapports restent privés ; les fonctions pédagogiques conservent leurs protections et plafonds. Décider séparément de la conservation des données après traitement, sans suppression automatique.
 
 ## Retour arrière
 

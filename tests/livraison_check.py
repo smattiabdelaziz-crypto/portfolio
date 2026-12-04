@@ -26,8 +26,8 @@ with ZipFile(racine / 'livraison/portfolio-alwaysdata.zip') as archive:
     assert config['site_url'] == 'https://abdelaziz-smatti.alwaysdata.net'
     sitemap = ET.fromstring(archive.read('portfolio/public/sitemap.xml'))
     urls = [e.text for e in sitemap.findall('.//{*}loc')]
-    assert len(urls) == 4 and all(url.startswith(config['site_url'] + '/') for url in urls)
+    assert urls == [config['site_url'] + '/' + page for page in ('index.php', 'projets.php', 'blog.php')]
     assert 'portfolio/public/.htaccess' in noms
-    assert 'portfolio/public/contact.php' in noms
+    assert 'portfolio/public/contact.php' not in noms
     assert 'portfolio/docs/DEPLOIEMENT.md' in noms
-print('OK : livraison bornée, sans données privées, URL et quatre pages HTTPS, configuration locale préservée.')
+print('OK : livraison bornée, sans données privées, URL et trois pages HTTPS, configuration locale préservée.')

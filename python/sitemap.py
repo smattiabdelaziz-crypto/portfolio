@@ -1,11 +1,11 @@
-"""Génère les URL des quatre pages, sans les données privées."""
+"""Génère les URL des trois pages, sans les données privées."""
 
 from urllib.parse import urlsplit
 from xml.etree import ElementTree as ET
 
 from outils import DATA, RACINE, ecrire_texte, lire_json
 
-PAGES = ("index.php", "projets.php", "blog.php", "contact.php")
+PAGES = ("index.php", "projets.php", "blog.php")
 
 
 def generer_sitemap(base):
@@ -27,7 +27,7 @@ def generer_sitemap(base):
 def main():
     config = lire_json(DATA / "config.json", {})
     ecrire_texte(RACINE / "public" / "sitemap.xml", generer_sitemap(config.get("site_url", "")))
-    print("Sitemap : 4 pages générées")
+    print(f"Sitemap : {len(PAGES)} pages générées")
 
 
 if __name__ == "__main__":

@@ -42,8 +42,7 @@ class TestPipeline(unittest.TestCase):
     def test_sitemap(self):
         racine = ET.fromstring(generer_sitemap("http://localhost:8000"))
         urls = [e.text for e in racine.findall(".//{*}loc")]
-        self.assertEqual(len(urls), 4)
-        self.assertIn("http://localhost:8000/contact.php", urls)
+        self.assertEqual(urls, ["http://localhost:8000/" + page for page in ("index.php", "projets.php", "blog.php")])
         for url in ("javascript:alert(1)", "http://example.com", "https://user:pass@example.com", "https://example.com?x=1"):
             with self.assertRaises(ValueError):
                 generer_sitemap(url)
