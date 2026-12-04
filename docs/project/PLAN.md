@@ -56,3 +56,14 @@ Vérifications : syntaxe PHP, tests HTTP isolés (ordre, limite, thèmes, avis n
 T19 : aérer les pages PHP, les gabarits partagés, la CSS et le JavaScript sans modifier le rendu ni la suppression utilisateur de la légende de l'accueil. T20 : supprimer `public/contact.php`, ses styles exclusifs, son URL du sitemap et les références actives ; conserver messages privés, fonctions pédagogiques et rapport Python. Une adresse e-mail invalide doit proposer le lien LinkedIn validé, ou l'accueil si ce lien manque. T21 : adapter les contrôles HTTP, sitemap et livraison, actualiser la documentation et vérifier le diff.
 
 Critères : trois pages accessibles, liens mailto valides, ancienne page refusée en GET/POST sans écriture de message, données échappées et données privées inaccessibles. Vérifications : syntaxe PHP/JS, tests Python, contrôles PHP/HTTP et archive sur copie temporaire. Risques : espaces significatifs dans les éléments en ligne (à préserver), liens obsolètes et copie de livraison ancienne. Aucune dépendance, publication, migration ou suppression de données privées ; retour arrière par restauration des seuls fichiers de code concernés.
+
+## Séparation MVC — validée le 4 décembre 2026
+
+Objectif : retirer des vues la lecture JSON, les filtres métier, la préparation des images et le traitement HTTP. Conserver les trois URL, le rendu et les scripts Python, sans framework ni dépendance. public/ reste la seule racine HTTP.
+
+- T22 : modèles dans src/models/ pour données, configuration, articles et projets. Critère : lecture et filtrage hors vues.
+- T23 (après T22) : contrôleurs dans src/controllers/, entrées public/*.php courtes. Critère : requêtes, source sélectionnée, réponses et 404 gérées avant affichage.
+- T24 (après T23) : vues dans src/views/, en-tête, pied de page et 404 séparés. Critère : affichage seulement (boucles, conditions, échappement, formats), rendu préservé.
+- T25 (après T24) : tests et documentation synchronisés. Critère : syntaxe PHP, contrôles PHP/HTTP, tests Python et livraison sur copie temporaire réussis ; comparaison HTML avant/après et diff relu.
+
+Risques : chemins déplacés, changement du filtrage, perte de protections. Entrées non fiables : paramètres GET et JSON RSS/GitHub/configuration. Conserver validation des URL et des chemins d'images, échappement HTML, en-têtes HTTP et refus des chemins inconnus ; contrôler sources inconnues, tableaux GET, liens hostiles et fichiers privés inaccessibles. Les messages privés ne sont ni lus ni migrés. Aucun déploiement. Retour arrière : restaurer seulement les fichiers de code concernés, sans toucher aux données.

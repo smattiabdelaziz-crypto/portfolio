@@ -4,8 +4,11 @@ Portfolio pédagogique B1 G4 : HTML/CSS/PHP pour l'affichage, Python pour les do
 Code versionné sur `https://github.com/smattiabdelaziz-crypto/portfolio`, branche `main` ; site hébergé séparément chez alwaysdata. Un push GitHub ne déploie pas le site PHP.
 Environnement constaté : PHP 8.6.0, Python 3.13.17. Compatibilité visée : PHP >= 8.2, Python >= 3.12.
 
-- `public/` : seule racine HTTP. Trois pages, CSS, JS, images et sitemap.
-- `src/` : fonctions PHP, en-tête et pied de page partagés.
+- `public/` : seule racine HTTP. Trois points d’entrée PHP courts, CSS, JS, images et sitemap.
+- `src/models/` : lecture JSON, sélection des articles et préparation des projets.
+- `src/controllers/` : requêtes HTTP, variables des vues, protections communes et erreurs 404.
+- `src/views/` : affichage des pages et gabarits partagés ; aucun accès aux fichiers ni filtre métier.
+- `src/functions.php` : aides PHP et fonctions pédagogiques du contact conservées.
 - `data/config.json` : identité, sources RSS et URL locale ; aucun secret.
 - `data/` : sorties Python et messages privés, jamais exposés par le serveur.
 - `python/` : scripts autonomes et tests `unittest`. Pillow, isolé dans `.venv`, sert uniquement aux vignettes.

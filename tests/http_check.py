@@ -113,12 +113,16 @@ def main():
                 fichier_articles.write_bytes(articles_origine)
                 configuration.write_text(json.dumps(config))
                 code, html, _ = requete("/blog.php?source=Inconnue")
-                verifier("Aucun article" in html, "filtre inconnu")
+                verifier(code == 200 and "Aucun article" in html, "filtre inconnu")
+                code, html, _ = requete("/blog.php?source[]=Source%20Test")
+                verifier(code == 200 and '&lt;script&gt;' in html, "source non scalaire ignorée sans erreur")
+                code, html, _ = requete("/blog.php?source=%3Cscript%3E")
+                verifier(code == 200 and 'Aucun article' in html and '<script>' not in html, "source hostile sans injection")
                 for valeurs in (None, {"nom": "Personne Test", "email": "test@example.com", "message": "Message fictif."}):
                     code, html, _ = requete("/contact.php", valeurs)
                     verifier(code == 404 and '<form' not in html, "ancienne page contact refusée en " + ("GET" if valeurs is None else "POST"))
                 verifier(not (copie / "data/messages.csv").exists(), "aucun message créé via l'ancienne page")
-                for page in ("/data/messages.csv", "/data/config.json", "/src/functions.php", "/../data/messages.csv"):
+                for page in ("/data/messages.csv", "/data/config.json", "/src/functions.php", "/src/models/donnees.php", "/src/controllers/blog.php", "/src/views/blog.php", "/../data/messages.csv"):
                     verifier(requete(page)[0] == 404, "fichier privé inaccessible " + page)
                 journal.flush()
                 journal.seek(0)

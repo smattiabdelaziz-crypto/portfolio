@@ -135,3 +135,19 @@ T21 — Vérifier et documenter — Terminée — Dépendances : T20
 Livrable : tests adaptés et documentation courante synchronisée. Validation : tests Python/PHP/HTTP/livraison, syntaxe PHP/JS et diff relu.
 
 Vérifications T19–T21 : 16 tests Python et 27 contrôles PHP de stockage pédagogique réussis ; 41 contrôles HTTP isolés réussis, dont mailto, replis sûrs, ancienne page refusée en GET/POST et données privées inaccessibles. Syntaxe des sept fichiers PHP restants (tests inclus), JavaScript et `git diff --check` valides. Sitemap local régénéré avec trois URL. Archive contrôlée sur une copie temporaire neuve : trois pages, aucun contact.php ni donnée privée ; anciennes livraisons locales préservées. Comparaison avant/après des trois HTML rendus : mêmes balises, attributs et textes, sauf la mention volontaire « Trois pages » et la version du fichier CSS. Tokens CSS préservés hors règles du formulaire, JavaScript inchangé hors espaces. Suppression utilisateur de la légende préservée. Aucun contrôle visuel dans un navigateur ni déploiement distant effectué ; l’ancien contact.php devra aussi être retiré du serveur lors du prochain transfert, comme précisé dans le guide.
+
+## Séparation MVC — 4 décembre 2026
+
+T22 — Modèles et préparation des données — Terminée — Dépendances : cadrage validé
+Livrable et critère : Lectures JSON et filtres métier hors vues.
+
+T23 — Contrôleurs et entrées publiques — Terminée — Dépendances : T22
+Livrable et critère : Trois URL et traitement du filtre source conservés.
+
+T24 — Vues et gabarits séparés — Terminée — Dépendances : T23
+Livrable et critère : Affichage sans accès aux fichiers ni traitement HTTP ; rendu conservé.
+
+T25 — Vérifications et documentation — Terminée — Dépendances : T24
+Livrable et critère : Syntaxe, tests PHP/Python/HTTP, livraison et comparaison HTML vérifiés.
+
+Vérifications T22–T25 : syntaxe des vingt fichiers PHP (tests inclus) valide ; 46 contrôles HTTP isolés et 27 contrôles PHP réussis ; 16 tests Python réussis avec .venv/bin/python (Pillow absent du Python système). Le serveur HTTP éphémère a nécessité une exécution hors sandbox, qui interdit l'ouverture du port local. Archive vérifiée sur copie temporaire : tous les fichiers MVC inclus, anciennes vues retirées, aucune donnée privée. Comparaison des trois pages avant/après : HTML identique hors espaces entre balises. Protections HTTP, échappement, URL et captures sûres, sources malformées et accès aux fichiers privés vérifiés. Documentation et index synchronisés ; diff relu et git diff --check valide. Aucun contrôle visuel dans un navigateur ni déploiement distant effectué ; CSS et JavaScript inchangés.

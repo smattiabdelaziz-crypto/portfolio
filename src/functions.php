@@ -1,22 +1,9 @@
 <?php
 declare(strict_types=1);
 
-// Ne jamais utiliser un chemin fourni par le visiteur pour lire les données.
-const DATA_DIR = __DIR__ . '/../data';
-
 function e(mixed $value): string
 {
     return htmlspecialchars((string) $value, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
-}
-
-function lire_json(string $nom): array
-{
-    $contenu = @file_get_contents(DATA_DIR . '/' . $nom);
-    if ($contenu === false) {
-        return [];
-    }
-    $donnees = json_decode($contenu, true);
-    return is_array($donnees) ? $donnees : [];
 }
 
 function url_sure(mixed $url): string

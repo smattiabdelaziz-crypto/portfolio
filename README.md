@@ -70,7 +70,17 @@ find public src -name '*.php' -exec php -l {} \;
 
 Les tests HTTP créent une copie temporaire du site, un serveur éphémère et des données fictives ; ils vérifient aussi le refus de l’ancienne page contact en GET/POST. Ils ne modifient pas les données réelles. Le test de rapport vérifie trois messages. Les tests d'images créent leurs images dans un dossier temporaire.
 
-Lecture du code : `public/*.php` lit le JSON via `src/functions.php` et échappe les sorties avec `e()`. Les scripts Python font la collecte et l'écriture ; PHP n'appelle pas Python pendant une requête. Les pages publiques n’écrivent aucun message ; les fonctions pédagogiques de stockage sont conservées et testées séparément.
+Lecture du code (MVC sans framework) :
+
+- `public/index.php`, `projets.php`, `blog.php` chargent leur contrôleur ; les URL restent inchangées.
+- `src/controllers/` reçoit la requête, normalise le filtre `source`, appelle les modèles et transmet les variables aux vues. `commun.php` prépare les données partagées, les en-têtes HTTP et les erreurs 404.
+- `src/models/` lit les JSON, filtre les articles (thèmes, source, quatre résultats maximum, avis validés) et prépare les projets et leurs captures. Les chemins de données ne viennent jamais d’une requête.
+- `src/views/` contient le HTML des trois pages, le layout, l’en-tête, le pied de page et la page 404. Le PHP y sert aux boucles, conditions et formats d’affichage, avec échappement par `e()`.
+- `src/functions.php` conserve les aides communes et les fonctions pédagogiques de contact, non exposées publiquement.
+
+Exemple : `/blog.php?source=Source` → `controllers/blog.php` → `models/articles.php` → `views/blog.php`, insérée dans `views/layout.php`.
+
+Les scripts Python font la collecte et l'écriture ; PHP n'appelle pas Python pendant une requête. Les pages publiques n’écrivent aucun message ; les fonctions pédagogiques de stockage sont conservées et testées séparément.
 
 Le squelette et les tests originaux du professeur n'ont pas été fournis. Cette implémentation suit les exigences copiées ; les tests sont propres à ce projet. Le menu mobile fonctionne sans JavaScript en restant visible ; JavaScript permet de le replier.
 

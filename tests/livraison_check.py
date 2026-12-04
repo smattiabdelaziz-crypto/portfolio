@@ -29,5 +29,9 @@ with ZipFile(racine / 'livraison/portfolio-alwaysdata.zip') as archive:
     assert urls == [config['site_url'] + '/' + page for page in ('index.php', 'projets.php', 'blog.php')]
     assert 'portfolio/public/.htaccess' in noms
     assert 'portfolio/public/contact.php' not in noms
+    for nom in ('src/models/donnees.php', 'src/models/articles.php', 'src/models/projets.php', 'src/models/configuration.php', 'src/controllers/commun.php', 'src/controllers/accueil.php', 'src/controllers/blog.php', 'src/controllers/projets.php', 'src/views/layout.php', 'src/views/header.php', 'src/views/footer.php', 'src/views/404.php', 'src/views/accueil.php', 'src/views/blog.php', 'src/views/projets.php'):
+        assert 'portfolio/' + nom in noms, nom
+    assert 'portfolio/src/header.php' not in noms
+    assert 'portfolio/src/footer.php' not in noms
     assert 'portfolio/docs/DEPLOIEMENT.md' in noms
 print('OK : livraison bornée, sans données privées, URL et trois pages HTTPS, configuration locale préservée.')
